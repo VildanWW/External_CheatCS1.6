@@ -151,6 +151,12 @@
     <ClCompile Include="Features\RCS.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Configs\CombatConfig.h" />
+    <ClInclude Include="Configs\Config.h" />
+    <ClInclude Include="Configs\ConfigTypes.h" />
+    <ClInclude Include="Configs\MiscConfig.h" />
+    <ClInclude Include="Configs\MovementConfig.h" />
+    <ClInclude Include="Configs\VisualsConfig.h" />
     <ClInclude Include="Game\EntityManager.h" />
     <ClInclude Include="Features\Esp.h" />
     <ClInclude Include="Game\FeatureManager.h" />
@@ -172,7 +178,7 @@
     <ClInclude Include="Core\ProcessHandler.h" />
     <ClInclude Include="Features\RCS.h" />
     <ClInclude Include="Game\Offsets.h" />
-    <ClInclude Include="Configs\Settings.h" />
+    <ClInclude Include="Game\Settings.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
