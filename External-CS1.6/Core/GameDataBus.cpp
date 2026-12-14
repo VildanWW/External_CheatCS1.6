@@ -23,7 +23,7 @@ namespace External_Cheat {
 			}
 		}
 
-		int GameDataBus::GetLockedTargetIndex() const { return lockedTargetIndex.load(); }
-		void GameDataBus::SetLockedTargetIndex(int index) { lockedTargetIndex.store(index); }
+		int GameDataBus::GetLockedTargetIndex() const noexcept { return lockedTargetIndex.load(); }
+		void GameDataBus::SetLockedTargetIndex(int index) noexcept { lockedTargetIndex.store(index); }
 	}
 }

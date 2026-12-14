@@ -21,8 +21,8 @@ namespace External_Cheat {
 
 			bool FetchLatestSnapshot(Data::GameShapshot& outSnapshot);
 
-			int GetLockedTargetIndex() const;
-			void SetLockedTargetIndex(int index);
+			int GetLockedTargetIndex() const noexcept;
+			void SetLockedTargetIndex(int index) noexcept;
 		};
 	}
 }

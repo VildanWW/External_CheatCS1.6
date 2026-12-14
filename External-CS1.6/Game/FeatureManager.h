@@ -22,9 +22,15 @@ namespace External_Cheat {
 			std::vector<std::unique_ptr<IBaseFeature>> features;
 		public:
 			FeatureManager(Core::ProcessHandler* processHandler, Core::GameDataBus* gameDataBus);
+			~FeatureManager();
+
+			FeatureManager(const FeatureManager& other) = delete;
+			FeatureManager& operator=(const FeatureManager& other) = delete;
+			FeatureManager(FeatureManager&& other) = delete;
+			FeatureManager& operator=(FeatureManager&& other) = delete;
+
 			void UpdateLoop();
 			void UpdateFastLoop();
-			~FeatureManager();
 		};
 	}
 }

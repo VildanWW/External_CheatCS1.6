@@ -9,6 +9,8 @@
 
 namespace External_Cheat {
 	namespace Core {
+		EntityManager::EntityManager(ProcessHandler* processHandler) noexcept : handler(processHandler) {}
+
 		bool EntityManager::IsPlayerActive(int indexPlayer) noexcept {
 			uintptr_t addr = Offsets::hwBase + Offsets::positionPlayers + (indexPlayer * 0x280) + 0xA0;
 			unsigned char currentByte = 0;
@@ -21,8 +23,6 @@ namespace External_Cheat {
 			}
 			return false;
 		}
-
-		EntityManager::EntityManager(ProcessHandler* processHandler) noexcept : handler(processHandler), lastPulse{ 0 } {}
 
 		void EntityManager::MemoryLoop(GameDataBus* dataBus) {
 			while (Settings::running.load()) {

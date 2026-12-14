@@ -17,7 +17,7 @@ namespace External_Cheat {
 
 			ProcessHandler* handler = nullptr;
 
-			unsigned char lastPulse[Data::countPlayers];
+			unsigned char lastPulse[Data::countPlayers]{};
 		public:
 			explicit EntityManager(ProcessHandler* processHandler) noexcept;
 

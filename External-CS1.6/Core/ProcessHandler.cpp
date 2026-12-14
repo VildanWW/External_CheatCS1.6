@@ -8,11 +8,9 @@
 namespace External_Cheat {
 	namespace Core {
 
-		ProcessHandler::ProcessHandler() : hProcess(nullptr), procId(0), hwnd(nullptr) {}
-
 		ProcessHandler::~ProcessHandler() { Shutdown(); }
 
-		bool ProcessHandler::AttachToProcess() {
+		bool ProcessHandler::AttachToProcess() noexcept {
 			HWND hwndProc = FindWindowA(NULL, Settings::nameProcess);
 
 			if (!hwndProc) return false;
@@ -31,7 +29,7 @@ namespace External_Cheat {
 			return true;
 		}
 		
-		bool ProcessHandler::Initializiting() {
+		bool ProcessHandler::Initializiting() noexcept {
 
 			if (!AttachToProcess()) return false;
 
@@ -46,7 +44,7 @@ namespace External_Cheat {
 			return true;
 		}
 
-		uintptr_t ProcessHandler::FindModuleAddress(DWORD procId, const wchar_t* moduleName) {
+		uintptr_t ProcessHandler::FindModuleAddress(DWORD procId, const wchar_t* moduleName) noexcept {
 			uintptr_t moduleBaseAddr = 0;
 			HANDLE hSnap = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, procId);
 
@@ -70,8 +68,8 @@ namespace External_Cheat {
 			CloseHandle(hSnap);
 			return moduleBaseAddr;
 		}
-	
-		void ProcessHandler::Shutdown() {
+	    
+		void ProcessHandler::Shutdown() noexcept {
 			if (hProcess && hProcess != INVALID_HANDLE_VALUE) {
 				CloseHandle(hProcess);
 			}

@@ -29,20 +29,20 @@ namespace External_Cheat {
 			virtual void UpDate() = 0;
 			virtual void MenuRender() = 0;
 
-			bool GetEnabled() const { return enabled; }
-			bool GetBackGround() const { return background; }
-			FeatureID GetFeatureId() const { return featureId; }
+			bool GetEnabled() const noexcept { return enabled; }
+			bool GetBackGround() const noexcept { return background; }
+			FeatureID GetFeatureId() const noexcept { return featureId; }
 
-			void SetEnabled(bool enabledButton) { enabled = enabledButton; }
-			void SetProcessHandler(Core::ProcessHandler* processHandler) { handler = processHandler; }
-			void SetGameDataBus(Core::GameDataBus* DataBus) { gameDataBus = DataBus; }
+			void SetEnabled(bool enabledButton) noexcept { enabled = enabledButton; }
+			void SetProcessHandler(Core::ProcessHandler* processHandler) noexcept { handler = processHandler; }
+			void SetGameDataBus(Core::GameDataBus* DataBus) noexcept { gameDataBus = DataBus; }
 
 			IBaseFeature(bool isEnabled = false, bool isBackGround = false, FeatureID featureId = FeatureID::Unknown) : featureId(featureId) {
 				enabled.store(isEnabled);
 				background.store(isBackGround);
 			};
-			virtual ~IBaseFeature() = default;
 
+			virtual ~IBaseFeature() = default;
 			IBaseFeature(const IBaseFeature&) = delete;
 			IBaseFeature& operator=(const IBaseFeature&) = delete;
 			IBaseFeature(IBaseFeature&&) = delete;
